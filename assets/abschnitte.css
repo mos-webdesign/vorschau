@@ -427,3 +427,7 @@ html:has(.e-c) { scroll-padding-top: 73px; }
   .e-c .stage .schau-box .echt { margin-top: 0.9rem; }
 }
 @media (max-width: 420px) { .e-c .stage .ich p { font-size: min(3.9vw, 1rem); } }
+
+/* Überschrift links, Link rechts auf einer Linie, am Handy untereinander */
+.titel-link { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 2rem; }
+@media (max-width: 860px) { .titel-link { display: block; margin-bottom: 1.5rem; } .screens .titel-link h2 { margin-bottom: 0.6rem; } .stationen .titel-link .textlink { padding-block: 0.6rem; } }
