@@ -1,0 +1,26 @@
+/* Ablauf bleibt stehen, das Rad dreht sich beim Scrollen mit. Nur am Computer. */
+.buehne { display: contents; }
+.rad { display: none; }
+@media (min-width: 861px) {
+  .screens.e-c main > section#ablauf.rad-an { display: block; height: calc(100svh + 4 * 62svh); padding-block: 0; }
+  .rad-an .buehne { --d: min(27vw, 47svh); --r: calc(var(--d) * 1.38); position: sticky; top: 73px; display: grid; grid-template-columns: calc(var(--d) + 4vw) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: clamp(2rem, 6vw, 7rem); height: calc(100svh - 73px - 64px); margin-left: calc(var(--gutter) * -1); padding: clamp(1.25rem, 4vh, 3rem) 0 clamp(1.25rem, 4vh, 3rem) var(--gutter); overflow: clip; }
+  .screens.e-c .rad-an .buehne h2 { grid-column: 2; margin: 0; max-width: none; font-size: min(4.4vw, 8vh, 5rem); }
+  .rad-an .rad { display: block; position: absolute; z-index: 0; top: 50%; left: calc(var(--gutter) + var(--d) / 2 + 1vw - 2 * var(--r)); width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin-top: calc(var(--r) * -1); border: 2px solid var(--fg); border-radius: 50%; rotate: calc(var(--p, 0) * -60deg); will-change: rotate; }
+  .rad i { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: var(--d); height: var(--d); margin: calc(var(--d) / -2); border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font-style: normal; font-weight: 900; font-stretch: 75%; font-size: calc(var(--d) * 0.68); line-height: 1; letter-spacing: -0.04em; transform: rotate(calc(var(--n) * 60deg)) translateX(var(--r)); transition: background-color 0.45s, color 0.45s; }
+  .rad i.aktiv { background: var(--ink); color: #fff; }
+  .rad-an .steps { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 0; }
+  .rad-an .steps li { grid-area: 1 / 1; will-change: opacity, translate; }
+  .rad-an .steps li::before { display: none; }
+  .rad-an .steps h3 { font-size: min(5vw, 9.5vh, 6rem); font-weight: 900; font-stretch: 75%; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.95; text-wrap: balance; }
+  .rad-an .steps p { margin-top: 1rem; font-size: clamp(1.15rem, 1.7vw, 1.6rem); }
+  .e-c .rad-an .zwischen { grid-column: 2; margin: 0; }
+  .rad-an .zwischen p { font-size: clamp(1.2rem, 1.8vw, 1.8rem); }
+  /* bleibt beim Reinscrollen klar, sonst verschwimmt die stehende Bühne */
+  .e-c main > section#ablauf.rad-an > * { opacity: 1; transform: none; filter: none; }
+
+  /* Hover wie im Vorbild: Linie läuft unter dem Menüpunkt rein, Pfeil im Button rückt nach rechts */
+  .nav nav a:not(.btn, [aria-current]) { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .nav nav a:not(.btn, [aria-current]):hover { text-decoration: none; background-size: 100% 2px; }
+  main .btn:not(.btn-wa, .btn-rand)::after { content: ''; width: 1.05em; height: 0.7em; margin-left: 0.6em; background: currentColor; clip-path: polygon(0 42%, 78% 42%, 55% 10%, 66% 0, 100% 50%, 66% 100%, 55% 90%, 78% 58%, 0 58%); transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  main .btn:hover::after { translate: 0.3em 0; }
+}

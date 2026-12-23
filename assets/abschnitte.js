@@ -78,7 +78,7 @@
       g.querySelectorAll('input').forEach(f => { f.disabled = !an; });
     });
     seite.required = art === 'check';
-    seite.placeholder = art === 'check' ? 'z. B. friseur-ahmet.de' : 'Falls du schon eine hast';
+    seite.placeholder = art === 'check' ? 'z. B. friseur-mueller.de' : 'Falls du schon eine hast';
     telefon.required = !telefon.disabled;
     form.style.setProperty('--pos', radios.findIndex(r => r.checked));
     schreibe(true);

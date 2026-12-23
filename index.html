@@ -19,12 +19,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=15">
-  <link rel="stylesheet" href="assets/abschnitte.css?v=15">
-  <link rel="stylesheet" href="assets/leiste.css?v=15">
-  <script src="assets/effekte.js?v=15" defer></script>
-  <script src="assets/abschnitte.js?v=15" defer></script>
-  <script src="assets/leiste.js?v=15" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=17">
+  <link rel="stylesheet" href="assets/abschnitte.css?v=17">
+  <link rel="stylesheet" href="assets/leiste.css?v=17">
+  <link rel="stylesheet" href="assets/scroll.css?v=17">
+  <script src="assets/effekte.js?v=17" defer></script>
+  <script src="assets/abschnitte.js?v=17" defer></script>
+  <script src="assets/leiste.js?v=17" defer></script>
+  <script src="assets/scroll.js?v=17" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -120,6 +122,8 @@
     </section>
 
     <section id="ablauf" data-flaeche="weiss">
+      <div class="buehne">
+      <div class="rad" aria-hidden="true"></div>
       <h2>So läuft es ab</h2>
       <ol class="steps">
         <li><h3>Wir reden</h3><p>Vor Ort oder am Telefon. Kostenlos.</p></li>
@@ -130,6 +134,7 @@
       <div class="zwischen">
         <p>Schritt eins kostet nichts.</p>
         <a class="btn" href="#anfrage" data-wahl="gespraech">Erstgespräch vereinbaren</a>
+      </div>
       </div>
     </section>
 
@@ -202,7 +207,7 @@
           <label><input type="radio" name="art" value="gespraech"><svg class="s-termin" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="33" rx="5"/><path d="M6 19h36M16 5v8M32 5v8"/><path class="t" d="m17 30 5 5 9-9"/></svg><b>Erstgespräch</b><small>Vor Ort oder am Telefon</small></label>
         </fieldset>
         <div class="haelften">
-        <div class="eingabe"><label class="feld">Dein Name und dein Betrieb<input name="name" required autocomplete="off" placeholder="z. B. Ahmet, Friseur Ahmet"></label>
+        <div class="eingabe"><label class="feld">Dein Name und dein Betrieb<input name="name" required autocomplete="off" placeholder="z. B. Thomas, Friseur Müller"></label>
         <div class="wechsel">
           <div data-fuer="demo check"><label class="feld">Deine jetzige Website<input name="seite" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false"></label></div>
           <div data-fuer="rueckruf gespraech" class="aus"><label class="feld">Telefonnummer<input name="telefon" type="tel" autocomplete="tel" placeholder="z. B. 0170 1234567"></label><label class="feld">Wann passt es dir?<input name="zeit" placeholder="z. B. Di ab 15 Uhr"></label></div>
