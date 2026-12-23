@@ -24,6 +24,8 @@
     teile.slice(1).forEach(s => { s.classList.add('weg'); zeige.observe(s); });
   }
 
+  const handy = matchMedia('(max-width: 860px)');
+  handy.addEventListener('change', () => { aktiv = -1; rechne(); });
   let aktiv = -1, wartet = false;
   const rechne = () => {
     wartet = false;
@@ -31,7 +33,7 @@
     teile.forEach((s, n) => { if (s.getBoundingClientRect().top < innerHeight * 0.45) i = n; });
     if (i === aktiv) return;
     aktiv = i;
-    document.body.dataset.ton = ton(teile[i], i);
+    document.body.dataset.ton = handy.matches ? 'weiss' : ton(teile[i], i); // am Handy hat jeder Abschnitt seine eigene Fläche
     links.forEach((a, n) => n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
   const melde = () => { if (!wartet) { wartet = true; requestAnimationFrame(rechne); } };

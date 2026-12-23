@@ -431,3 +431,16 @@ html:has(.e-c) { scroll-padding-top: 73px; }
 /* Überschrift links, Link rechts auf einer Linie, am Handy untereinander */
 .titel-link { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 2rem; }
 @media (max-width: 860px) { .titel-link { display: block; margin-bottom: 1.5rem; } .screens .titel-link h2 { margin-bottom: 0.6rem; } .stationen .titel-link .textlink { padding-block: 0.6rem; } }
+
+/* Handy: jeder Abschnitt ist eine eigene volle Farbfläche, der Farbwechsel ist die Trennlinie (wie bei Apple und Nike).
+   Welche Farbe ein Abschnitt hat, steht im HTML bei data-flaeche. */
+@media (max-width: 860px) {
+  .e-c main > section[data-flaeche] { isolation: isolate; background: var(--bg); color: var(--fg); }
+  .e-c [data-flaeche="weiss"] { --bg: #fff; }
+  .e-c [data-flaeche="grau"] { --bg: #ededf0; }
+  .e-c [data-flaeche="schwarz"] { --bg: var(--ink); --fg: #fff; --sanft: var(--soft); --linie: #3a3a3c; }
+  .e-c main > section:not(.start):not(.satz) { padding-block: 4rem; }
+  .e-c main > section.weg:not(.start) > * { opacity: 1; transform: none; filter: none; }
+  .e-c .handyleiste { background: none; }
+  .e-c .handyleiste a { box-shadow: 0 0 0 2px #fff, 0 6px 18px rgba(0, 0, 0, 0.25); }
+}
