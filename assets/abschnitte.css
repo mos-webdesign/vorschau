@@ -444,3 +444,36 @@ html:has(.e-c) { scroll-padding-top: 73px; }
   .e-c .handyleiste { background: none; }
   .e-c .handyleiste a { box-shadow: 0 0 0 2px #fff, 0 6px 18px rgba(0, 0, 0, 0.25); }
 }
+
+/* Handy: Anfrage in einer klaren Reihenfolge. Auswahl, Angaben, ein großer Button. Direkte Kontaktwege stehen erst danach. */
+.oder { display: none; }
+@media (max-width: 860px) {
+  .e-c .anfrage { row-gap: 0; }
+  .e-c .anfrage-kopf { display: contents; }
+  .e-c .anfrage h2 { margin-bottom: 0.6rem; }
+  .e-c .anfrage .form { order: 1; gap: 1.5rem; margin-top: 1.75rem; }
+  .e-c .anfrage .oder { order: 2; display: block; margin-top: 3rem; font-size: 1.15rem; font-weight: 800; }
+  .e-c .anfrage .direkt { order: 3; margin-top: 0.75rem; }
+
+  /* Auswahl: vier kompakte Felder, die Erklärung steht nur zum gewählten darunter */
+  .form .wahlfeld { position: relative; gap: 0.6rem; padding-bottom: 2.1rem; }
+  .form .wahlfeld label { position: static; display: flex; align-items: center; gap: 0.6rem; min-height: 56px; padding: 0 0.9rem; border-radius: 14px; overflow: visible; isolation: auto; transition: background-color 0.2s, color 0.2s; }
+  .form .wahlfeld label::before { display: none; }
+  .form .wahlfeld label:has(:checked) { background: var(--ink); }
+  .form .wahlfeld svg { flex: none; width: 24px; margin: 0; }
+  .form .wahlfeld b { align-self: center; font-size: clamp(0.85rem, 4.1vw, 1.05rem); white-space: nowrap; }
+  .form .wahlfeld small { display: none; }
+  .form .wahlfeld label:has(:checked) small { position: absolute; left: 0; bottom: 0; display: block; color: var(--muted); font-size: 1rem; }
+
+  /* Felder untereinander, alle gleich breit */
+  .form .wechsel > div { grid-auto-flow: row; }
+  .form .wechsel > .aus { display: none; }
+  .form .buttons { display: grid; gap: 0.25rem; }
+  .form .buttons .btn { justify-content: center; width: 100%; }
+  .form .buttons .btn-rand { background: none; box-shadow: none; color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+  .form .klein { margin-top: -0.75rem; text-align: center; font-size: 0.9rem; text-wrap: balance; }
+}
+@media (min-width: 561px) and (max-width: 860px) { .form .wahlfeld { grid-template-columns: repeat(4, minmax(0, 1fr)); } .form .wahlfeld label { justify-content: center; padding: 0 0.5rem; } .form .wahlfeld b { font-size: 0.98rem; } }
+@media (max-width: 374px) { .form .wahlfeld label { gap: 0.4rem; padding: 0 0.6rem; } .form .wahlfeld svg { width: 20px; } }
+@media (max-width: 560px) { .form .wahlfeld label { gap: 0.5rem; padding: 0 0.7rem; } .form .wahlfeld svg { width: 22px; } .form .wahlfeld b { font-size: clamp(0.84rem, 3.75vw, 1.05rem); } }
+@media (max-width: 374px) { .form .wahlfeld svg { display: none; } .form .wahlfeld label { justify-content: center; } }
