@@ -1,0 +1,145 @@
+@property --k { syntax: "<color>"; inherits: true; initial-value: #131516; }
+@property --r { syntax: "<color>"; inherits: true; initial-value: #dc342f; }
+@property --b { syntax: "<color>"; inherits: true; initial-value: #247db9; }
+@property --licht { syntax: "<number>"; inherits: true; initial-value: 0; }
+@font-face { font-family: "Saira Condensed"; src: url(saira-condensed-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Saira"; src: url(saira-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --weiss: #fff; --hell: #e8eef3; --schwarz: #131516; --grau: #4b5560; --linie: #c6d0d9;
+  --blau: #1a6aa1; --logo-blau: #247db9; --rot: #dc342f;
+  --gutter: clamp(1.25rem, 5vw, 5rem); --space: clamp(4rem, 8vw, 7.5rem);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--weiss); color: var(--schwarz); font: 400 1.0625rem/1.6 "Saira", system-ui, sans-serif; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.25em; }
+h1, h2, .fall dt, .nummer, blockquote p { font-family: "Saira Condensed", "Arial Narrow", sans-serif; font-weight: 700; line-height: 1; text-wrap: balance; }
+h1 { font-size: clamp(3.25rem, 8.2vw, 7.5rem); line-height: 0.94; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2.25rem, 4.6vw, 4rem); letter-spacing: -0.01em; margin-bottom: 2rem; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; left: -999px; z-index: 20; padding: 0.75rem 1rem; background: #fff; color: #000; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+.nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 2rem; min-height: 76px; padding: 0 var(--gutter); background: var(--weiss); }
+.brand { margin-right: auto; }
+.brand img { width: clamp(190px, 17vw, 240px); }
+.nav nav { display: flex; gap: 1.75rem; }
+.nav nav a { text-decoration: none; }
+.nav nav a:hover { text-decoration: underline; }
+.nav-tel { font-weight: 700; color: var(--blau); text-decoration: none; white-space: nowrap; }
+.nav-tel:hover { text-decoration: underline; }
+
+section { padding: var(--space) var(--gutter); }
+.btn { display: inline-flex; align-items: center; min-height: 54px; padding: 0 1.6rem; border-radius: 4px; background: var(--blau); color: #fff; font-weight: 650; text-decoration: none; }
+.btn:hover { background: var(--schwarz); }
+.buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+
+.hero { position: relative; overflow: hidden; min-height: min(calc(100svh - 76px), 860px); padding-block: clamp(2.5rem, 5vw, 4.5rem); background: var(--hell); }
+.hero-text { position: relative; z-index: 1; max-width: 52rem; }
+.lead { font-size: clamp(1.15rem, 1.5vw, 1.4rem); max-width: 30em; margin: 1.5rem 0 1.75rem; }
+.nb { white-space: nowrap; }
+.note { margin-top: 1.5rem; color: var(--grau); }
+.note strong { color: var(--schwarz); }
+/* Das Auto aus dem Logo, der Schwung läuft rechts aus dem Bild. */
+.auto { position: absolute; right: -9vw; bottom: 2.5rem; width: min(68vw, 1180px); max-width: none; --licht: 1; animation: fahrt 2.6s cubic-bezier(0.16, 1, 0.3, 1) both, licht 2.9s both; }
+.s-k { fill: var(--k, var(--schwarz)); } .s-r { fill: var(--r, var(--rot)); } .s-b { fill: var(--b, var(--logo-blau)); }
+.s-licht { fill: #ffdf7e; opacity: var(--licht, 0); }
+.vorrat { position: absolute; }
+@keyframes fahrt { from { transform: translateX(75%); } }
+@keyframes licht { 0%, 78% { --licht: 0; } 82% { --licht: 1; } 87% { --licht: 0; } 92%, 100% { --licht: 1; } }
+
+/* Problem antippen, das passende Teil am Auto leuchtet auf. Geht auch andersherum. */
+.diagnose { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.karte { order: 2; position: sticky; top: 120px; }
+.leistungen { overflow: clip; }
+.karte svg { width: 100%; overflow: visible; }
+.grund { transition: --k 0.35s, --r 0.35s, --b 0.35s; }
+.karte:not([data-teil="alles"]) .grund { --k: #c3cdd6; --r: #c3cdd6; --b: #c3cdd6; }
+.p { opacity: 0; fill: var(--rot); transition: opacity 0.35s; }
+.p.glas-l { fill: #ffd257; } .p.glas-w { fill: #b9def5; }
+[data-teil="licht"] :is(.p-lampe, .glas-l), [data-teil="fenster"] :is(.p-fenster, .glas-w), [data-teil="rad"] .p-rad, [data-teil="front"] .p-front, [data-teil="tuev"] :is(.p-rad, .p-lampe, .glas-l) { opacity: 1; }
+[data-teil="fenster"] .p-fenster { fill: var(--logo-blau); }
+[data-teil="tuev"] :is(.p-rad, .p-lampe) { fill: var(--blau); }
+[data-teil="licht"] .glas-l { animation: blinken 1.6s steps(1) 1; }
+[data-teil="front"] svg { animation: ruck 0.45s; }
+@keyframes blinken { 0%, 40%, 80% { opacity: 1; } 20%, 60% { opacity: 0; } }
+@keyframes ruck { 20% { transform: translateX(14px) rotate(0.8deg); } 55% { transform: translateX(-5px); } }
+.treffer { fill: transparent; pointer-events: all; cursor: pointer; }
+.fall details { border-top: 1px solid var(--linie); }
+.fall summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; padding: 0.75rem 0; cursor: pointer; list-style: none; }
+.fall summary::-webkit-details-marker { display: none; }
+.fall h3 { font: 700 clamp(1.7rem, 2.7vw, 2.4rem)/1.05 "Saira Condensed", "Arial Narrow", sans-serif; transition: color 0.2s; }
+.fall summary::after { content: ""; flex: none; width: 18px; height: 18px; background: linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat, linear-gradient(currentColor, currentColor) center / 3px 100% no-repeat; transition: transform 0.3s; }
+.fall summary:hover h3, .fall [open] h3 { color: var(--blau); }
+.fall [open] summary::after { transform: rotate(45deg); }
+.antwort { padding-bottom: 1.5rem; font-size: 1.125rem; }
+.antwort .textlink { display: inline-block; margin-top: 0.5rem; color: var(--blau); font-weight: 650; }
+
+.meister { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; background: var(--blau); color: #fff; }
+.foto { display: grid; place-items: center; aspect-ratio: 4 / 5; max-height: 620px; padding: 2rem; border: 2px dashed #ffffffa6; text-align: center; }
+.foto span { max-width: 15em; }
+.meister h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+blockquote { margin-bottom: 2rem; }
+blockquote p { font-size: clamp(2.3rem, 4.8vw, 4.4rem); }
+blockquote footer { margin-top: 1rem; }
+.meister .textlink { display: inline-block; margin-top: 1.25rem; font-weight: 650; }
+
+.panne { background: var(--schwarz); color: #fff; }
+.panne h2 { margin-bottom: 1rem; }
+.panne p { max-width: 36em; font-size: 1.125rem; }
+.nummer { display: inline-block; margin-top: 1.75rem; font-size: clamp(2.9rem, 9vw, 8rem); text-decoration: none; white-space: nowrap; }
+.nummer:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
+
+/* Fährt beim Scrollen von rechts nach links, seite.js setzt --p von 0 bis 1. */
+.panne { overflow: hidden; padding-bottom: 0; }
+.strasse { margin: 1rem calc(var(--gutter) * -1) 0; }
+.strasse svg { --k: #fff; --licht: 1; width: min(74vw, 1050px); margin-left: auto; overflow: visible; transform: translateX(calc((1 - var(--p, 1)) * 85%)); }
+.kegel { fill: url(#lichtkegel); }
+
+.kontakt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 8vw, 8rem); background: var(--hell); }
+.liste div { display: flex; justify-content: space-between; gap: 0 2rem; padding: 0.9rem 0; border-top: 1px solid var(--linie); }
+.liste dd { text-align: right; white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; }
+address { font-style: normal; font-size: 1.35rem; line-height: 1.4; }
+.wege { display: grid; justify-items: start; gap: 0.35rem; margin: 1.25rem 0 1.75rem; }
+
+.fuss { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding: 1.5rem var(--gutter); color: var(--grau); }
+.fuss span { margin-right: auto; }
+.legal { max-width: 46rem; padding: 3rem var(--gutter) var(--space); overflow-wrap: anywhere; }
+.legal h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); }
+.legal h2 { font-size: 1.5rem; margin: 2rem 0 0.5rem; }
+.handyleiste { display: none; }
+
+@media (max-width: 960px) {
+  .nav nav { display: none; }
+  .hero { min-height: 0; padding-bottom: 0; }
+  .auto { position: static; width: 122vw; margin: 1.5rem 0 1.75rem -1vw; }
+}
+@media (max-width: 760px) {
+  .nav { min-height: 66px; }
+  .nav-tel { display: none; }
+  .diagnose, .meister, .kontakt { grid-template-columns: minmax(0, 1fr); }
+  .diagnose { gap: 0; }
+  .karte { order: 0; top: 66px; z-index: 2; margin-inline: calc(var(--gutter) * -1); padding: 0.75rem var(--gutter); background: var(--weiss); }
+  .karte svg { height: min(24svh, 170px); }
+  .strasse svg { width: 135vw; }
+  html { scroll-padding-top: 66px; }
+  section { padding-block: 3.5rem; }
+  .panne { padding-bottom: 0; }
+  h2 { margin-bottom: 1.5rem; }
+  .foto { aspect-ratio: 16 / 9; }
+  /* Alles zum Antippen ist mindestens 44px hoch. */
+  .textlink, .wege a, .fuss a { display: inline-flex; align-items: center; min-height: 44px; }
+  .antwort { padding-bottom: 0.75rem; }
+  .antwort .textlink { display: inline-flex; margin-top: 0; }
+  .wege { gap: 0; margin: 0.75rem 0 1.25rem; }
+  .fuss { align-items: center; }
+  body:has(.handyleiste) { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .handyleiste { position: fixed; inset: auto 0 0; z-index: 10; display: flex; background: var(--blau); color: #fff; padding-bottom: env(safe-area-inset-bottom); }
+  .handyleiste a { flex: 1; display: grid; place-items: center; min-height: 60px; font-weight: 700; text-decoration: none; }
+  .handyleiste a + a { border-left: 1px solid #ffffff66; }
+}
+@media (max-height: 500px) { .karte { position: static; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.entwurf { padding: 0.6rem var(--gutter); background: #ffdf7e; color: #131516; font-size: 0.875rem; line-height: 1.4; }
