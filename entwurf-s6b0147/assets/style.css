@@ -153,5 +153,3 @@ footer li a { background-position: 0 calc(100% - 0.15rem); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
-.entwurf { padding: 0.5rem var(--rand); background: var(--creme); color: var(--tinte); font-size: 1rem; line-height: 1.35; text-align: center; }
-@media (max-width: 800px) { .hero-bild { height: 31svh; } }
