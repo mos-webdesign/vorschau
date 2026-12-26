@@ -54,6 +54,7 @@ h2 { font-size: clamp(2.6rem, 4.4vw, 4.25rem); }
 .karte-kopf { text-align: center; }
 .karte-nav { position: sticky; top: 84px; z-index: 5; display: flex; justify-content: safe center; gap: 0.25rem; margin: 1.5rem calc(var(--rand) * -1) 2.5rem; padding: 0 var(--rand); overflow-x: auto; background: var(--papier); border-bottom: 1px solid #dccdb4; scrollbar-width: none; }
 .karte-nav a { flex: none; padding: 0.85rem 1rem; text-decoration: none; }
+.karte-nav .kurz { display: none; }
 .karte-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem clamp(2.5rem, 7vw, 7rem); max-width: 1180px; margin: 0 auto; }
 .karte-raster > div { display: grid; align-content: start; gap: 3.25rem; }
 .gruppe { scroll-margin-top: 9.5rem; }
@@ -138,7 +139,10 @@ footer li a { background-position: 0 calc(100% - 0.15rem); }
   .gerichte li:first-child img { height: 88vw; }
   .gerichte h3 { font-size: 1.6rem; }
   .gerichte li:not(:first-child) h3 { flex-direction: column; gap: 0.15rem; }
-  .karte-nav { top: 72px; justify-content: flex-start; }
+  .karte-nav { top: 72px; justify-content: space-between; gap: 0; overflow: visible; }
+  .karte-nav a { padding: 0.75rem 0; background-position: 0 calc(100% - 0.5rem); }
+  .karte-nav .kurz { display: inline; }
+  .karte-nav .lang { display: none; }
   .karte-raster { grid-template-columns: 1fr; }
   .frisch, .besuch { grid-template-columns: 1fr; }
   .frisch > div, .besuch > div { padding: 3rem var(--rand); }
