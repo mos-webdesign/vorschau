@@ -14,22 +14,10 @@ for (const f of faelle) {
     }
   });
 }
-karte.addEventListener('click', e => {
-  const ziel = e.target.closest('[data-ziel]');
-  if (ziel) document.getElementById('f-' + ziel.dataset.ziel).open = true;
-});
-
-const strasse = document.querySelector('.strasse');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let wartet = false;
-  const fahre = () => {
-    wartet = false;
-    const r = strasse.getBoundingClientRect();
-    const p = (innerHeight - r.top) / (innerHeight * 0.6 + r.height * 0.4);
-    strasse.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3));
-  };
-  const plane = () => { if (!wartet) { wartet = true; requestAnimationFrame(fahre); } };
-  addEventListener('scroll', plane, { passive: true });
-  addEventListener('resize', plane);
-  fahre();
+// Ist gerade offen? Zeit in Ingolstadt, nicht die des Besuchers. Feiertage kennt die Seite nicht.
+{
+  const jetzt = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
+  const tag = jetzt.getDay(), min = jetzt.getHours() * 60 + jetzt.getMinutes(), zu = tag === 5 ? 930 : 1020;
+  for (const z of document.querySelectorAll('[data-tage]')) z.classList.toggle('heute', z.dataset.tage.includes(tag));
+  if (tag > 0 && tag < 6 && min >= 450 && min < zu) document.getElementById('offen').textContent = `Heute bis ${tag === 5 ? '15:30' : '17:00'} Uhr`;
 }
