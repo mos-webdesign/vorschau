@@ -58,7 +58,7 @@ zeigStand(); setInterval(zeigStand, 60000);
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const start = (e, v) => { e.style.animationDelay = v + 'ms'; e.classList.replace('warte', 'da'); e.addEventListener('animationend', x => { if (x.target === e) { e.classList.remove('da', 'auf', 'tief'); e.style.animationDelay = ''; } }); };
   const ring = [mitte, ...z.querySelectorAll('li'), arm];
-  const seher = new IntersectionObserver(l => { let n = 0; l.filter(x => x.isIntersecting).forEach(x => { seher.unobserve(x.target); if (x.target === z) ring.forEach((e, i) => start(e, i * 65)); else start(x.target, n++ * 90); }); }, { rootMargin: '999999px 0px -9% 0px' });
+  const seher = new IntersectionObserver(l => { let n = 0; l.filter(x => x.isIntersecting).forEach(x => { seher.unobserve(x.target); if (x.target === z) D.forEach(d => { new Image().src = `assets/blatt-${d.b}.webp`; }); if (x.target === z) ring.forEach((e, i) => start(e, i * 65)); else start(x.target, n++ * 90); }); }, { rootMargin: '999999px 0px -9% 0px' });
   document.querySelectorAll('#uhren h2, .daten, .ankauf h2, .ankauf .foto, .wahlen, .was, .ablauf li, .ankauf .reihe, .werk picture, .werk h2, .werk .gross, .werk dl div, .hand > *, .kontakt h2, address, .ort .reihe, .zeiten tr, .sterne').forEach(e => { e.classList.add('warte'); if (e.matches('.foto, .hand img')) e.classList.add('auf'); if (e.matches('picture')) e.classList.add('tief'); seher.observe(e); });
   ring.forEach(e => e.classList.add('warte', 'tief')); seher.observe(z);
 }

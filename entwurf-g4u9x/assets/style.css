@@ -15,7 +15,7 @@ h3 { font-weight: 500; font-size: 1.0625rem; }
 .skip:focus { top: 12px; }
 
 .kopf { position: fixed; inset: 0 0 auto; z-index: 20; height: var(--kopf); padding: 0 var(--rand); display: flex; align-items: center; gap: 36px; background: var(--wein-tief); color: #fff; }
-.marke { font-size: 1.3rem; font-weight: 500; text-decoration: none; white-space: nowrap; margin-right: auto; }
+.marke { padding-block: 9px; font-size: 1.3rem; font-weight: 500; text-decoration: none; white-space: nowrap; margin-right: auto; }
 .kopf nav { display: flex; gap: 30px; }
 .kopf nav a, .tel { text-decoration: none; padding: 12px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 1px no-repeat; transition: background-size .3s var(--weich); }
 .kopf nav a:hover, .tel:hover { background-size: 100% 1px; }
