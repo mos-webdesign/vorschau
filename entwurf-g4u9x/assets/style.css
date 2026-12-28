@@ -151,3 +151,9 @@ address { font-style: normal; font-size: clamp(1.7rem, 2.8vw, 2.7rem); font-weig
 @keyframes naeher { from { opacity: 0; scale: .86; } }
 @media print { .warte { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; } }
+
+/* Handy quer: Text im Film kompakt, damit die Leiste nichts verdeckt */
+@media (max-width: 950px) and (orientation: landscape) and (max-height: 500px) {
+  .drei-d .tafel, .drei-d .tafel.auftakt { top: calc((100svh + var(--kopf) - 58px) / 2); }
+  .tafel h1, .tafel h2 { font-size: 1.8rem; } .tafel p { margin-top: 6px; font-size: .95rem; line-height: 1.35; } .tafel .reihe { margin-top: 12px; gap: 8px 18px; flex-wrap: nowrap; white-space: nowrap; } .tafel .knopf { padding-inline: 18px; }
+}
